@@ -85,15 +85,38 @@ function dureeMoyenneVersParis() {
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
 function nombreDeVolsParPilote() {
+   return pilotes.map((pilote) => {
+    const volsPilote = vols.filter(
+      (vol) => vol.numPil === pilote.numPil
+    )
 
+    return {
+      nomPil: pilote.nomPil,
+      nbVols: volsPilote.length
+    }
+  })
 }
+       
+
 
 
 // TODO 7 — Question 6
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
 // chaque nom une seule fois. Retourne un tableau de noms.
 function pilotesAvionsDeParis() {
+    const noms = []
+    for (const vol of vols){
+        const avion = trouverAvion(vol.numAvion)
 
+        if (avion.loc === "Paris") {
+        const pilote = trouverPilote(vol.numPil)
+
+        if (!noms.includes(pilote.nomPil)) {
+        noms.push(pilote.nomPil)
+      }
+}
+    }
+    return noms
 }
 
 
@@ -102,7 +125,16 @@ function pilotesAvionsDeParis() {
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
 function nombreDeVolsParAvion() {
-
+    return avions.map((avion) => {
+        const volsAvion = vols.filter((vol) => 
+        vol.numAvion === avion.numAvion,
+        )
+        return {
+            nomAvion: avion.nomAvion,
+            nbVols: volsAvion.length
+        }
+    
+    })
 }
 
 
@@ -132,7 +164,8 @@ console.table(nombreDeVolsParAvion())
 
 // =====================================================
 // Questions de recul (réponds en commentaire ici)
-// 1.
-// 2.
+// 1.Je n'ai pas perdu le concorde en JS car je pars du tableau avions. Même s'il n'a aucun vol, il reste dans le résultat et son nombre de vol est 0.
+
+// 2.J'ai trouvé SQL plus simple pour compter les vols avec GROUP BY et COUNT. Il faut faire plusieursétapes avec map et filter pour obtenir le resultat.
 // 3.
 // =====================================================
